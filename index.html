@@ -85,13 +85,15 @@ h1 {
     padding: 23px;
     box-shadow: 0 9px 22px rgba(216,91,145,0.10);
     min-width: 0;
-    cursor: pointer;
-    transition: transform .2s, box-shadow .2s;
+    cursor: not-allowed;
+    opacity: 0.62;
+    pointer-events: none;
+    transition: none;
 }
 
 .tarjeta-seccion:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 26px rgba(216,91,145,0.16);
+    transform: none;
+    box-shadow: 0 9px 22px rgba(216,91,145,0.10);
 }
 
 .cabecera-tarjeta {
@@ -128,7 +130,7 @@ h2 {
 
 .entrar {
     display: block;
-    color: #e84f91;
+    color: #b78ba0;
     font-size: 12px;
     font-weight: 800;
     margin-top: 20px;
@@ -337,7 +339,7 @@ h2 {
 <!-- INICIO -->
 <main id="inicio" class="galeria">
 
-    <div class="tarjeta-seccion" onclick="mostrarVista('recursos')">
+    <div class="tarjeta-seccion">
         <div class="cabecera-tarjeta">
             <div class="icono">♫</div>
             <div>
@@ -345,10 +347,10 @@ h2 {
                 <p class="subtitulo">Meditaciones y audios</p>
             </div>
         </div>
-        <span class="entrar">ENTRAR →</span>
+        <span class="entrar">BLOQUEADO 🔒</span>
     </div>
 
-    <div class="tarjeta-seccion" onclick="mostrarVista('practicas')">
+    <div class="tarjeta-seccion">
         <div class="cabecera-tarjeta">
             <div class="icono">♡</div>
             <div>
@@ -356,10 +358,10 @@ h2 {
                 <p class="subtitulo">Ejercicios y reflexión</p>
             </div>
         </div>
-        <span class="entrar">ENTRAR →</span>
+        <span class="entrar">BLOQUEADO 🔒</span>
     </div>
 
-    <div class="tarjeta-seccion" onclick="mostrarVista('cursos-menu')">
+    <div class="tarjeta-seccion">
         <div class="cabecera-tarjeta">
             <div class="icono">✧</div>
             <div>
@@ -367,10 +369,10 @@ h2 {
                 <p class="subtitulo">Formación y clases</p>
             </div>
         </div>
-        <span class="entrar">ENTRAR →</span>
+        <span class="entrar">BLOQUEADO 🔒</span>
     </div>
 
-    <div class="tarjeta-seccion" onclick="mostrarVista('gym')">
+    <div class="tarjeta-seccion">
         <div class="cabecera-tarjeta">
             <div class="icono">♡</div>
             <div>
@@ -378,7 +380,7 @@ h2 {
                 <p class="subtitulo">Movimiento y bienestar</p>
             </div>
         </div>
-        <span class="entrar">ENTRAR →</span>
+        <span class="entrar">BLOQUEADO 🔒</span>
     </div>
 
 </main>
@@ -603,7 +605,7 @@ h2 {
     <div class="lista">
         <button class="item-lista" onclick="mostrarVista('grabada1')">
             <div>
-                <span class="etiqueta">SANACIÓN </span>
+                <span class="etiqueta">SANACIÓN</span>
                 <h3>SANACIÓN</h3>
                 <p>Una sesión personalizada para volver a ver cuando quieras.</p>
             </div>
@@ -674,7 +676,16 @@ h2 {
 </footer>
 
 <script>
+/* CAMBIAR A true CUANDO SE RENUEVE */
+
+const accesoActivo = false;
+
 function mostrarVista(id) {
+
+    if (!accesoActivo && id !== 'inicio') {
+        return;
+    }
+
     document.getElementById('inicio').style.display = 'none';
     document.getElementById('introduccion').style.display = 'none';
 
@@ -695,4 +706,3 @@ function mostrarVista(id) {
 
 </body>
 </html>
-
